@@ -102,3 +102,55 @@ html.astron-fullpage .native-fullpage > .fp-auto-height { height:auto; min-heigh
   }
   .native-site #footer .f-logo img { display:block; margin-left:auto; }
 }
+
+
+/* Keep the language picker independent of the desktop mega menu. */
+.native-site #header .language { background:transparent; transition:border-color 220ms ease; }
+.native-site #header .language.active { border-color:rgb(0,51,161); }
+.native-site #header .language .bt-lang { transition:background-color 220ms ease,color 220ms ease; }
+.native-site #header .language.active .bt-lang { background:rgb(0,51,161); color:#fff; }
+.native-site #header .language .bt-lang::before { transition:transform 220ms ease,top 220ms ease,border-color 220ms ease; }
+.native-site #header .language .lst {
+ display:block;
+ opacity:0;
+ visibility:hidden;
+ pointer-events:none;
+ transform:translateY(-10px);
+ clip-path:inset(0 0 100% 0);
+ transition:transform 240ms ease,clip-path 240ms ease,opacity 180ms ease,visibility 0s linear 240ms;
+}
+.native-site #header .language.active .lst {
+ opacity:1;
+ visibility:visible;
+ pointer-events:auto;
+ transform:translateY(0);
+ clip-path:inset(0);
+ transition-delay:0s;
+}
+/* Closed navigation stays hidden even while language stylesheets are loading. */
+.native-site #menu.mobile-navigation {
+ position:fixed;
+ top:0;
+ right:0;
+ width:300px;
+ max-width:100vw;
+ height:100%;
+ visibility:hidden;
+ pointer-events:none;
+ transform:translateX(100%);
+ transition:transform 300ms ease-in-out,visibility 0s linear 300ms;
+}
+.native-site #menu.mobile-navigation[data-open="true"] {
+ visibility:visible;
+ pointer-events:auto;
+ transform:translateX(0);
+ transition-delay:0s;
+}
+.native-site #gnb .submenu ul li a::before { background-color:rgb(0,51,161); }
+.native-site .native-fullpage .scroll::before { background-color:rgb(0,51,161); }
+@media (prefers-reduced-motion:reduce) {
+ .native-site #header .language .lst,
+ .native-site #header .language .bt-lang,
+ .native-site #header .language .bt-lang::before,
+ .native-site #menu.mobile-navigation { transition:none; }
+}
