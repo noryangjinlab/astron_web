@@ -1,0 +1,13 @@
+import 'dotenv/config';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {createApplication} from './native-app.js';
+import {Repository} from './repository.js';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'..');
+const preview=process.env.PREVIEW_MODE==='1';
+if(!preview&&(!process.env.DB_NAME||!process.env.DB_USER||!process.env.SESSION_SECRET))throw new Error('Configure DB_NAME, DB_USER and SESSION_SECRET in .env.');
+const repo=new Repository({host:process.env.DB_HOST||'127.0.0.1',port:Number(process.env.DB_PORT)||3306,user:process.env.DB_USER,password:process.env.DB_PASSWORD,database:process.env.DB_NAME},preview?path.join(root,'server/generated/public-snapshot.json'):null);
+const {app,close}=await createApplication({root,repo,preview,dev:process.env.ASTRON_DEV==='1'});
+const host=preview?'127.0.0.1':process.env.HOST||'127.0.0.1',port=Number(process.env.PORT)||3002;
+const server=app.listen(port,host,()=>console.log(`ASTRON http://${host}:${port} (${preview?'read-only preview':'MySQL'}; native React)`));
+for(const signal of ['SIGTERM','SIGINT'])process.on(signal,()=>server.close(async()=>{await close();await repo.close();process.exit(0);}));

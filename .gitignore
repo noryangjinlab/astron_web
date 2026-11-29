@@ -1,0 +1,32 @@
+# Local credentials and overrides
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Dependencies, build output and runtime state
+node_modules/
+dist/
+var/
+
+# Private database files and deployment archives
+database/
+astron/
+backups/
+*.sql
+*.sql.*
+*.zip
+*.tar
+*.tar.gz
+*.tgz
+
+# Temporary output and editor files
+*.log
+*.tmp
+*.bak
+coverage/
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

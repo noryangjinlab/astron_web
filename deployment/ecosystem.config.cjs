@@ -1,0 +1,1 @@
+module.exports={apps:[{name:'astron',cwd:'/srv/astron',script:'server/index.js',instances:1,exec_mode:'fork',autorestart:true,max_memory_restart:'500M',time:true,env:{NODE_ENV:'production',HOST:'127.0.0.1',PORT:'3002',PREVIEW_MODE:'0',LEGACY_ROOT:'/srv/astron/public',TZ:'Asia/Seoul'}}]};

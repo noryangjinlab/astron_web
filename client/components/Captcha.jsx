@@ -1,0 +1,3 @@
+import React,{useEffect,useState} from 'react';
+import {api} from '../api.js';
+export default function Captcha(){const [image,setImage]=useState(''),[error,setError]=useState('');const refresh=()=>api('/api/captcha/session',{method:'POST',body:{}}).then(data=>{setImage(data.image);setError('');}).catch(e=>setError(e.message));useEffect(()=>{refresh();},[]);return <div className="native-captcha">{image&&<button type="button" onClick={refresh} aria-label="보안문자 새로고침"><img src={image} alt="자동등록방지 보안문자"/></button>}<input name="writekey" aria-label="보안문자 입력" className="input" autoComplete="off" maxLength={6} required/>{error&&<span role="alert">{error}</span>}</div>;}
